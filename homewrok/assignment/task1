@@ -1,0 +1,130 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+
+typedef struct {
+    int x;
+    int y;
+} Coordinates;
+
+float findY(float a, float b){
+    
+
+
+}
+
+float findAValue(int sum_x, int sum_y, int sum_xy, int n,int sum_x_sqaure){
+
+    printf("%d\n", n);
+    printf("%d\n", sum_x);
+    printf("%d\n", sum_y);
+    printf("%d\n", sum_x_sqaure);
+    printf("%d\n\n", sum_xy);
+
+    int sum_x_Wsquare = sum_x * sum_x;
+
+    return ((float)(sum_y * sum_x_sqaure) - (sum_x * sum_xy)) / ((n * sum_x_sqaure) - (sum_x_Wsquare));
+
+
+
+}
+
+
+float findBValue(int sum_x, int sum_y, int sum_xy, int n, int sum_x_sqaure){
+    printf("%d\n", n);
+    printf("%d\n", sum_x);
+    printf("%d\n", sum_y);
+    printf("%d\n", sum_x_sqaure);
+    printf("%d\n", sum_xy);
+
+    int sum_x_Wsquare = sum_x * sum_x;
+    float result = ((float)(n * sum_xy) - (sum_x * sum_y)) / ((n * sum_x_sqaure) - (sum_x_Wsquare));
+
+    return result;
+
+
+}
+
+
+
+int main() {
+    int n = 0;
+    int sum_x = 0;
+    int sum_y = 0;
+    int sum_xy = 0;
+    int sum_x_sqaure = 0;
+    int no_of_data = 0;
+    int x_sqaure = 0;
+    int x_y = 0;
+
+    for (int i = 1; i <=4; i++) {
+        char filename[20];  
+        sprintf(filename, "datasetLR%d.txt", i);
+
+        FILE *file = fopen(filename, "r");
+        if (file == NULL) {
+            printf("Error: Cannot open file %s.\n", filename);
+            return 1;
+        }
+
+        printf("Reading from file: %s\n", filename);
+
+        char line[130];
+        Coordinates data[130];
+        int count = 0;
+        
+        
+
+        while (fgets(line, sizeof(line), file) != NULL && count < 130) {
+            if (sscanf(line, "%d,%d", &data[count].x, &data[count].y) == 2) {
+                int x =  data[count].x;
+                int y = data[count].y;
+
+                // Finding summation of x sqaure
+                x_sqaure = x*x;
+                sum_x_sqaure += x_sqaure;
+
+
+                // finding summation of x * y.
+                x_y = x*y;
+                sum_xy += x_y;
+                
+
+                sum_x += x;
+                sum_y += y;
+                
+                
+                no_of_data++;
+                
+                // Linear regression formula to find b(slope-constant) and a(y-intercept,gradient) respectively.
+
+                // finding a
+                
+            }
+            
+        }
+
+        fclose(file);
+
+        n = no_of_data;    
+        printf("\n");
+    }
+    
+    float a_value = findAValue(sum_x, sum_y, sum_xy, n, sum_x_sqaure);
+    float b_value = findBValue(sum_x, sum_y, sum_xy, n, sum_x_sqaure);
+
+    printf("y = %.2f x + %.2f\n", b_value, a_value);
+
+    float input_x, input_y;
+    printf("Enter the value for x: ");
+    scanf("%f", &input_x);
+
+    input_y = b_value * input_x + a_value;
+
+    printf("The value for y where x = %.2f is: %.2f", input_x,input_y);
+
+
+    return 0;
+}
+
+
